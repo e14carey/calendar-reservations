@@ -2,6 +2,10 @@
 
 A private, minimal availability calendar for one rental. The browser app uses Google sign-in; trusted Firebase Functions authorize calendar edits and record an append-only activity history. Firestore client writes are denied by default.
 
+![June 2027 sample: two week-long stays with a Cleaner's Day turnover between them](docs/screenshot-june-2027.png)
+
+Each night can be marked **Reserved**, **Cleaner's Day**, **Blocked**, or **Available**. A Cleaner's Day marks a turnover or cleaning day; it is not a reservation and is left out of the downloaded `.ics` file.
+
 ## Run locally
 
 Requirements: Node.js 20+, npm, and Java 11+ for the Firebase emulators.

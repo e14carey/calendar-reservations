@@ -77,11 +77,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .day-cell.in-range { background: #f8fbf7; }
 .day-cell.has-reserved { background: linear-gradient(180deg, #fff 0, #fff 50%, #fffafa 100%); }
 .day-cell.has-blocked { background: linear-gradient(180deg, #fff 0, #fff 50%, #fcf8f4 100%); }
+.day-cell.has-cleaning { background: linear-gradient(180deg, #fff 0, #fff 50%, #f5f8fc 100%); }
 .day-cell.has-available { background: linear-gradient(180deg, #fff 0, #fff 50%, #f8fbf7 100%); }
 .day-status { margin-top: 3px; border-radius: 4px; padding: 4px 5px; display: flex; align-items: center; gap: 5px; font-size: 9px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .status-mark { flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .status-reserved { color: #a9605c; background: #f9ecea; }
 .status-blocked { color: #9c7045; background: #f7f0e7; }
+.status-cleaning { color: #4f7294; background: #eaf1f8; }
 .status-available { color: #558065; background: #edf5ed; }
 .day-note { display: block; margin: 4px 3px 0; color: #969b95; font-size: 9px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .calendar-legend { display: flex; align-items: center; gap: 19px; padding: 14px 1px 0; }
@@ -89,6 +91,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: none; }
 .legend-dot.reserved { background: #be7772; }
 .legend-dot.blocked { background: #bf976d; }
+.legend-dot.cleaning { background: #7097bd; }
 .legend-dot.available { background: #7ba183; }
 .timezone-note { margin-left: auto; color: #a0a59f; font-size: 9px; }
 .calendar-footnote { margin: 14px 2px 0; display: flex; gap: 8px; align-items: center; color: #929991; font-size: 10px; }
@@ -130,6 +133,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .status-choice.active { border-color: #b8cbbb; background: #f5f8f3; color: #4e6552; }
 .status-choice.active.reserved { border-color: #e9cac7; background: #fcf6f5; color: #925f5b; }
 .status-choice.active.blocked { border-color: #e4d1bc; background: #fbf7f1; color: #8b694a; }
+.status-choice.active.cleaning { border-color: #c5d6e7; background: #f4f8fc; color: #4f6f8f; }
 .status-choice .legend-dot { width: 6px; height: 6px; }
 .note-label { margin-top: 15px; margin-bottom: 6px; }
 .note-label span { font-weight: 400; letter-spacing: .04em; }

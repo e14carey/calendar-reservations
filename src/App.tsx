@@ -6,7 +6,7 @@ import { auth, call, db, signInWithGoogle, signOut } from "./firebase";
 import { buildReservationCalendar } from "./calendarExport";
 
 type Role = "admin" | "user";
-type Status = "available" | "reserved" | "blocked";
+type Status = "available" | "reserved" | "blocked" | "cleaning";
 type Member = { uid: string | null; email: string; role: Role; active: boolean; displayName?: string };
 type Availability = { date: string; status: Status; note: string; reservationId?: string; updatedAt?: { toDate?: () => Date }; updatedByEmail?: string };
 type Assignment = { month: string; groupId: string | null };
@@ -26,7 +26,7 @@ type WeatherState = { months: MonthlyWeather[]; years: string; error: boolean } 
 const monthFormatter = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const weekdayFormatter = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
-const statusLabel: Record<Status, string> = { available: "Available", reserved: "Reserved", blocked: "Blocked" };
+const statusLabel: Record<Status, string> = { available: "Available", reserved: "Reserved", blocked: "Blocked", cleaning: "Cleaner's Day" };
 
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 const monthFor = (date: string) => date.slice(0, 7);
@@ -467,7 +467,7 @@ function App() {
               </button>;
             })}
           </div>
-          <div className="calendar-legend"><span><i className="legend-dot reserved" />Reserved</span><span><i className="legend-dot blocked" />Blocked</span><span><i className="legend-dot available" />Available</span><span className="timezone-note">Dates shown in property time</span></div>
+          <div className="calendar-legend"><span><i className="legend-dot reserved" />Reserved</span><span><i className="legend-dot blocked" />Blocked</span><span><i className="legend-dot cleaning" />Cleaner's Day</span><span><i className="legend-dot available" />Available</span><span className="timezone-note">Dates shown in property time</span></div>
         </div>
         <div className="calendar-footnote"><CircleHelp size={15} /><span>A stay occupies each night from check-in up to, but not including, checkout.</span></div>
       </section>
@@ -488,7 +488,7 @@ function App() {
           {!selection ? <div className="selection-prompt"><div className="selection-illustration"><CalendarDays size={21} /></div><strong>Select a check-in date</strong><span>Choose any date on the calendar to start a range.</span></div> : <>
             <div className="selected-date-block"><span>{selection.checkout ? "CHECK-IN — CHECKOUT" : "CHECK-IN DATE"}</span><strong>{humanDate(selection.start)}{selection.checkout ? ` — ${humanDate(selection.checkout)}` : ""}</strong>{!selection.checkout && <small>Now select a checkout date.</small>}</div>
             {selection.checkout && <div className="availability-form">
-              <label className="field-label" htmlFor="status">AVAILABILITY</label><div className="status-options">{(["reserved", "blocked", "available"] as Status[]).map((item) => <button key={item} className={`status-choice ${status === item ? `active ${item}` : ""}`} onClick={() => setStatus(item)}><i className={`legend-dot ${item}`} />{statusLabel[item]}</button>)}</div>
+              <label className="field-label" htmlFor="status">AVAILABILITY</label><div className="status-options">{(["reserved", "cleaning", "blocked", "available"] as Status[]).map((item) => <button key={item} className={`status-choice ${status === item ? `active ${item}` : ""}`} onClick={() => setStatus(item)}><i className={`legend-dot ${item}`} />{statusLabel[item]}</button>)}</div>
               <label className="field-label note-label" htmlFor="note">NOTE <span>OPTIONAL</span></label><textarea id="note" maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Add a short note…" rows={3} />
               <div className="form-actions"><button className="save-button" onClick={saveAvailability} disabled={busy}>{busy ? "Saving…" : "Save dates"}</button>{Object.keys(availability).some((date) => date >= selection.start && date < selection.checkout!) && <button className="clear-button" onClick={clearAvailability} disabled={busy}>Clear</button>}<button className="cancel-button" onClick={resetPanel} disabled={busy}>Cancel</button></div>
             </div>}

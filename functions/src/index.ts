@@ -258,7 +258,7 @@ export const setAvailability = onCall(async (request) => {
   if (checkoutDate <= startDate) throw new HttpsError("invalid-argument", "Checkout must be after check-in.");
   const days = Math.round((Date.parse(`${checkoutDate}T12:00:00Z`) - Date.parse(`${startDate}T12:00:00Z`)) / 86_400_000);
   if (days > 499) throw new HttpsError("invalid-argument", "A single edit can cover at most 499 nights.");
-  if (input.status !== "available" && input.status !== "reserved" && input.status !== "blocked") throw new HttpsError("invalid-argument", "Choose a valid availability status.");
+  if (input.status !== "available" && input.status !== "reserved" && input.status !== "blocked" && input.status !== "cleaning") throw new HttpsError("invalid-argument", "Choose a valid availability status.");
   if (input.note !== undefined && (typeof input.note !== "string" || input.note.length > 240)) throw new HttpsError("invalid-argument", "Notes must be 240 characters or fewer.");
   const note = (input.note as string | undefined)?.trim() ?? "";
   const reservationId = input.status === "reserved" ? randomUUID() : undefined;

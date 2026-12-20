@@ -165,6 +165,11 @@ test("unassigned members cannot edit; multi-month edits require every month and 
   assert.equal((await adminDb.doc(`availability/${jan31}`).get()).exists, true);
   assert.equal((await adminDb.doc(`availability/${feb}-01`).get()).exists, true);
   assert.equal((await adminDb.doc(`availability/${jan31}`).get()).data().reservationId, reservationId);
+  const cleaning = await callable(editor, "setAvailability", { startDate: `${feb}-02`, checkoutDate: `${feb}-03`, status: "cleaning", note: "Cleaner's Day" });
+  fixturePaths.add(`availability/${feb}-02`);
+  assert.equal(cleaning.data.reservationId, null, "a cleaner's day is not a reservation");
+  assert.equal((await adminDb.doc(`availability/${feb}-02`).get()).data().status, "cleaning");
+  await assertCallableDenied(callable(editor, "setAvailability", { startDate: `${feb}-02`, checkoutDate: `${feb}-03`, status: "vacation" }), "invalid-argument");
   await callable(admin, "setGroup", { groupId: "group-1", name: "Winter", emails: [] });
   await assertCallableDenied(callable(editor, "setAvailability", { startDate: jan31, checkoutDate: feb02, status: "reserved" }));
 });
