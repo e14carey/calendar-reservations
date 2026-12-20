@@ -1,6 +1,6 @@
 # House Calendar
 
-I built this private calendar for friends as a tool to manage checkins at a shared property... Hosted for now on a free tier firestone account.
+I built this private calendar for friends as a tool to manage checkins at a shared property... Hosted for now on a free tier firebase account, and uses google authentication.
 
 A private, minimal availability calendar for one rental. The browser app uses Google sign-in; trusted Firebase Functions authorize calendar edits and record an append-only activity history. Firestore client writes are denied by default.
 
