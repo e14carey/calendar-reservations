@@ -1,0 +1,13 @@
+{
+  "functions": [{ "source": "functions", "codebase": "default", "runtime": "nodejs20" }],
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "emulators": {
+    "hub": { "port": 4405 },
+    "auth": { "port": 9199 },
+    "functions": { "port": 5101 },
+    "firestore": { "port": 8180, "websocketPort": 9250 },
+    "logging": { "port": 4505 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

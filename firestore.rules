@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function activeMember() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/members/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/members/$(request.auth.uid)).data.active == true;
+    }
+
+    match /members/{uid} {
+      allow read: if activeMember() && (request.auth.uid == uid ||
+        get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'admin');
+      allow write: if false;
+    }
+    match /access/{emailKey} { allow read, write: if false; }
+    match /availability/{dateKey} {
+      allow read: if activeMember();
+      allow write: if false;
+    }
+    match /assignments/{monthKey} {
+      allow read: if activeMember();
+      allow write: if false;
+    }
+    match /groups/{groupId} {
+      allow read: if activeMember();
+      allow write: if false;
+    }
+    match /audit/{eventId} {
+      allow read: if activeMember() &&
+        get(/databases/$(database)/documents/members/$(request.auth.uid)).data.role == 'admin';
+      allow write: if false;
+    }
+  }
+}
